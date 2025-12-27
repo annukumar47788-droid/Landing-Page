@@ -1,0 +1,265 @@
+/* ================= RESET ================= */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html, body{
+    height: 100%;
+    overflow: hidden;   /* ❌ NO SCROLL */
+}
+
+/* ================= MAIN CONTAINER ================= */
+#main-container{
+    height: 100vh;
+    width: 100%;
+    padding: 0 2.5vw;
+    background-color: #ffffff;
+    overflow: hidden;
+}
+
+/* ================= NAVBAR ================= */
+nav{
+    height: 80px;
+    width: 100%;
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.3vw;
+    border-bottom: 1px solid #dadada;
+    box-shadow: 0 4px 5px rgba(0,0,0,0.08);
+}
+
+.logo{
+    font-size: 2.5vw;
+    font-weight: 300;
+         opacity: 0;
+    transform: translateY(-40px);
+    animation: navSlide 0.6s ease forwards;
+}
+
+.ul-list{
+    display: flex;
+    gap: 3vw;
+}
+
+.ul-list li{
+    list-style: none;
+        opacity: 0;
+    transform: translateY(-40px);
+    animation: navSlide 0.6s ease forwards;
+}
+
+.ul-list li a{
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 300;
+    color: rgb(12, 1, 27);
+}
+
+.ul-list li a:hover{
+    color: rgb(18, 52, 82);
+}
+
+/* ================= BUTTON ================= */
+.btn{
+    width: 10%;
+}
+
+.btn button{
+    width: 100%;
+    padding: 0.9vw 1vw;
+    font-size: 1vw;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    background-color: rgb(133, 139, 218);
+    color: white;
+         opacity: 0;
+    transform: translateY(-40px);
+    animation: navSlide 0.6s ease forwards;
+
+}
+
+/* ================= HERO SECTION ================= */
+.hero-section{
+    height: calc(100vh - 80px);  /* navbar height minus */
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* ================= LEFT CONTENT ================= */
+.left-content{
+    width: 40%;
+    height: 100%;
+    padding: 2vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* background-color: black; */
+}
+
+.left-content h2{
+    font-size: 5vw;
+    margin-bottom: 3vh;
+}
+
+.left-content p{
+    font-size: 1.1vw;
+    margin-bottom: 4vh;
+    line-height: 1.5;
+}
+
+.left-content button{
+    width: 70%;
+    padding: 1vw;
+    font-size: 1vw;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    background-color: rgb(133, 139, 218);
+    color: #fff;
+}
+
+/* ================= RIGHT CONTENT ================= */
+.right-content{
+    width: 60%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.right-content img{
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px){
+
+    nav{
+        height: 70px;
+    }
+
+    .logo{
+        font-size: 6vw;
+    }
+
+    .ul-list{
+        display: none;  /* simple mobile view */
+    }
+
+    .btn{
+        width: 30%;
+    }
+
+    .btn button{
+        font-size: 3vw;
+        padding: 2vw;
+    }
+
+    .hero-section{
+        flex-direction: column;
+        height: calc(100vh - 70px);
+        justify-content: center;
+        text-align: center;
+    }
+
+    .left-content,
+    .right-content{
+        width: 100%;
+        height: auto;
+    }
+
+    .left-content h2{
+        font-size: 9vw;
+    }
+
+    .left-content p{
+        font-size: 3.5vw;
+    }
+
+    .left-content button{
+        width: 80%;
+        font-size: 3vw;
+        padding: 2vw;
+        text-align: center;
+    }
+
+    .right-content img{
+        width: 80%;
+        height: auto;
+    }
+}
+
+
+/*  ANimation ke section  */  
+
+
+
+.ul-list li:nth-child(1){ animation-delay: 0.2s; }
+.ul-list li:nth-child(2){ animation-delay: 0.35s; }
+.ul-list li:nth-child(3){ animation-delay: 0.5s; }
+.ul-list li:nth-child(4){ animation-delay: 0.65s; }
+.ul-list li:nth-child(5){ animation-delay: 0.75s; }
+
+@keyframes navSlide {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ///////////// */
+
+.left-content{
+    animation: leftSlide 1s ease forwards;
+}
+
+@keyframes leftSlide {
+    from{
+        opacity: 0;
+        transform: translateX(-80px);
+    }
+    to{
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/*  right wala item */
+
+
+.right-content{
+    animation: rightSlide 1s ease forwards;
+}
+
+@keyframes rightSlide {
+    from{
+        opacity: 0;
+        transform: translateX(80px);
+    }
+    to{
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+/*  hero section */
+
+
+.left-content{
+    animation-delay: 0.4s;
+}
+
+.right-content{
+    animation-delay: 0.6s;
+}
